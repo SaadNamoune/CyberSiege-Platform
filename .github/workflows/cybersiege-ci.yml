@@ -1,0 +1,26 @@
+name: CyberSiege CI
+on:
+  push:
+    branches: [master, main, dev]
+  pull_request:
+jobs:
+  test-dz-challenges:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install pytest
+      - run: pytest dz_challenges/tests/ -q
+
+  lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff
+      - run: ruff check dz_challenges/ --ignore E501
