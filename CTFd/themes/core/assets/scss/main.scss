@@ -1,0 +1,298 @@
+// Import Shellmates custom variables
+@use "includes/shellmates-variables" as sm;
+
+@use "bootstrap/scss/bootstrap" as * with (
+  // Shellmates brand colors
+  $primary: sm.$shellmates-green,
+  $secondary: sm.$shellmates-text-muted,
+  $success: sm.$shellmates-accent-success,
+  $info: sm.$shellmates-accent-blue,
+  $warning: sm.$shellmates-accent-yellow,
+  $danger: sm.$shellmates-accent-red,
+  $light: sm.$shellmates-text-light,
+  $dark: sm.$shellmates-bg-navbar,
+  
+  // Dark theme
+  $body-bg: sm.$shellmates-bg-dark,
+  $body-color: sm.$shellmates-text-light,
+  
+  // Links
+  $link-color: sm.$shellmates-green,
+  $link-hover-color: sm.$shellmates-green-light,
+  
+  // Borders
+  $border-color: sm.$shellmates-border,
+  
+  // Cards
+  $card-bg: sm.$shellmates-bg-card,
+  $card-border-color: sm.$shellmates-border,
+  
+  // Navbar
+  $navbar-dark-color: sm.$shellmates-text-light,
+  $navbar-dark-hover-color: sm.$shellmates-green,
+  $navbar-dark-active-color: sm.$shellmates-green,
+  $navbar-dark-brand-color: sm.$shellmates-green,
+  $navbar-dark-brand-hover-color: sm.$shellmates-green-light
+);
+
+@use "includes/components/table";
+@use "includes/components/jumbotron";
+@use "includes/components/challenge";
+@use "includes/components/sticky-footer";
+@use "includes/components/graphs";
+
+@use "includes/utils/fonts";
+@use "includes/utils/opacity";
+@use "includes/utils/min-height";
+@use "includes/utils/cursors";
+@use "includes/utils/lolight";
+@use "includes/utils/shellmates-extras";
+
+@use "includes/icons/award-icons";
+@use "includes/icons/flag-icons";
+
+h1,
+h2 {
+  font-weight: 500;
+  letter-spacing: 2px;
+}
+
+a {
+  text-decoration: none !important;
+}
+
+blockquote {
+  border-left: 4px solid sm.$shellmates-green;
+  padding-left: 15px;
+}
+
+input,
+select {
+  padding: 0.6rem !important;
+  height: auto !important;
+  background-color: sm.$shellmates-bg-card !important;
+  border-color: sm.$shellmates-border !important;
+  color: sm.$shellmates-text-light !important;
+  
+  &:focus {
+    border-color: sm.$shellmates-green !important;
+    box-shadow: 0 0 0 0.2rem sm.$shellmates-glow-green !important;
+  }
+}
+
+.fa-spin.spinner {
+  text-align: center;
+  opacity: 0.5;
+}
+
+.badge-notification {
+  vertical-align: top;
+  margin-left: -1.5em;
+  font-size: 50%;
+}
+
+.form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3e%3cpath fill='%2300ff41' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e");
+  background-size: 8px 10px;
+}
+
+// Shellmates custom styling
+body {
+  background-color: sm.$shellmates-bg-dark;
+  color: sm.$shellmates-text-light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+}
+
+// Navbar customization
+.navbar-dark {
+  background-color: sm.$shellmates-bg-navbar !important;
+  border-bottom: 1px solid sm.$shellmates-border;
+  box-shadow: 0 2px 4px sm.$shellmates-shadow;
+  
+  .navbar-brand {
+    color: sm.$shellmates-green !important;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    
+    &:hover {
+      color: sm.$shellmates-green-light !important;
+    }
+  }
+  
+  .nav-link {
+    color: sm.$shellmates-text-light !important;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: sm.$shellmates-green !important;
+    }
+    
+    &.active {
+      color: sm.$shellmates-green !important;
+    }
+  }
+}
+
+// Card styling
+.card {
+  background-color: sm.$shellmates-bg-card;
+  border: 1px solid sm.$shellmates-border;
+  box-shadow: 0 2px 8px sm.$shellmates-shadow;
+  
+  .card-header {
+    background-color: sm.$shellmates-bg-navbar;
+    border-bottom: 1px solid sm.$shellmates-border;
+    color: sm.$shellmates-text-light;
+  }
+}
+
+// Button customization
+.btn-primary {
+  background-color: sm.$shellmates-green;
+  border-color: sm.$shellmates-green;
+  color: #000;
+  font-weight: 600;
+  
+  &:hover {
+    background-color: sm.$shellmates-green-light;
+    border-color: sm.$shellmates-green-light;
+    box-shadow: 0 0 10px sm.$shellmates-glow-green;
+  }
+  
+  &:focus, &:active {
+    background-color: sm.$shellmates-green-dark;
+    border-color: sm.$shellmates-green-dark;
+    box-shadow: 0 0 0 0.2rem sm.$shellmates-glow-green;
+  }
+}
+
+.btn-outline-primary {
+  border-color: sm.$shellmates-green;
+  color: sm.$shellmates-green;
+  
+  &:hover {
+    background-color: sm.$shellmates-green;
+    color: #000;
+    box-shadow: 0 0 10px sm.$shellmates-glow-green;
+  }
+}
+
+// Table styling
+.table {
+  color: sm.$shellmates-text-light;
+  
+  thead {
+    background-color: sm.$shellmates-bg-navbar;
+    border-bottom: 2px solid sm.$shellmates-green;
+  }
+  
+  tbody tr {
+    border-bottom: 1px solid sm.$shellmates-border-light;
+    
+    &:hover {
+      background-color: sm.$shellmates-bg-navbar;
+    }
+  }
+}
+
+// Modal styling
+.modal-content {
+  background-color: sm.$shellmates-bg-card;
+  border: 1px solid sm.$shellmates-border;
+  
+  .modal-header {
+    border-bottom: 1px solid sm.$shellmates-border;
+    background-color: sm.$shellmates-bg-navbar;
+    
+    .modal-title {
+      color: sm.$shellmates-green;
+    }
+    
+    .btn-close {
+      filter: invert(1);
+    }
+  }
+  
+  .modal-footer {
+    border-top: 1px solid sm.$shellmates-border;
+  }
+}
+
+// Footer styling
+.footer {
+  background-color: sm.$shellmates-bg-navbar;
+  border-top: 1px solid sm.$shellmates-border;
+  
+  a {
+    color: sm.$shellmates-text-muted;
+    
+    &:hover {
+      color: sm.$shellmates-green;
+    }
+  }
+}
+
+// Alert styling
+.alert {
+  border: 1px solid sm.$shellmates-border;
+  
+  &.alert-success {
+    background-color: rgba(0, 255, 65, 0.1);
+    border-color: sm.$shellmates-green;
+    color: sm.$shellmates-green-light;
+  }
+  
+  &.alert-danger {
+    background-color: rgba(255, 107, 107, 0.1);
+    border-color: sm.$shellmates-accent-red;
+    color: #ff8787;
+  }
+  
+  &.alert-info {
+    background-color: rgba(88, 166, 255, 0.1);
+    border-color: sm.$shellmates-accent-blue;
+    color: #79c0ff;
+  }
+}
+
+// Badge styling
+.badge {
+  &.bg-success {
+    background-color: sm.$shellmates-green !important;
+    color: #000 !important;
+  }
+  
+  &.bg-primary {
+    background-color: sm.$shellmates-green !important;
+    color: #000 !important;
+  }
+}
+
+// Scrollbar styling for dark theme
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: sm.$shellmates-bg-dark;
+}
+
+::-webkit-scrollbar-thumb {
+  background: sm.$shellmates-border;
+  border-radius: 6px;
+  
+  &:hover {
+    background: sm.$shellmates-green;
+  }
+}
+
+// Glow effect for important elements
+.ctf_logo {
+  filter: drop-shadow(0 0 8px sm.$shellmates-glow-green);
+  transition: filter 0.3s ease;
+  
+  &:hover {
+    filter: drop-shadow(0 0 12px rgba(0, 255, 65, 0.4));
+  }
+}

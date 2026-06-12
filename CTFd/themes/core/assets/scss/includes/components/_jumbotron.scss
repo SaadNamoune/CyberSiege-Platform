@@ -1,0 +1,31 @@
+@use "../shellmates-variables" as sm;
+
+/* Jumbotron styles
+-------------------------------------------------- */
+
+// Move down content because we have a fixed navbar that is 3.5rem tall
+main {
+  padding-top: 3.5rem;
+}
+
+.jumbotron {
+  padding: 2rem 1rem;
+  margin-bottom: 2rem;
+  text-align: center;
+
+  background: linear-gradient(135deg, sm.$shellmates-bg-darker 0%, sm.$shellmates-bg-dark 100%);
+  color: sm.$shellmates-text-light;
+  border: 1px solid sm.$shellmates-border;
+  box-shadow: 0 4px 12px sm.$shellmates-shadow;
+  
+  h1, h2, h3 {
+    color: sm.$shellmates-green;
+    text-shadow: 0 0 20px sm.$shellmates-glow-green;
+  }
+}
+
+@media (min-width: 576px) {
+  .jumbotron {
+    padding: 4rem 2rem;
+  }
+}

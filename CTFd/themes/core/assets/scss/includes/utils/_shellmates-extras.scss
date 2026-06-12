@@ -1,0 +1,273 @@
+@use "../shellmates-variables" as sm;
+
+/* Shellmates Extra Effects & Terminal Aesthetic
+-------------------------------------------------- */
+
+// Terminal cursor animation for headings
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 10px;
+  height: 20px;
+  background-color: sm.$shellmates-green;
+  margin-left: 5px;
+  animation: blink 1s infinite;
+}
+
+// Glitch effect for brand elements
+@keyframes glitch {
+  0% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                 -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  14% {
+    text-shadow: 0.05em 0 0 rgba(255, 0, 0, 0.75),
+                 -0.025em -0.05em 0 rgba(0, 255, 0, 0.75),
+                 0.025em 0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  15% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                 0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                 -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  49% {
+    text-shadow: -0.05em -0.025em 0 rgba(255, 0, 0, 0.75),
+                 0.025em 0.025em 0 rgba(0, 255, 0, 0.75),
+                 -0.05em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  50% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                 0.05em 0 0 rgba(0, 255, 0, 0.75),
+                 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  99% {
+    text-shadow: 0.025em 0.05em 0 rgba(255, 0, 0, 0.75),
+                 0.05em 0 0 rgba(0, 255, 0, 0.75),
+                 0 -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+  100% {
+    text-shadow: -0.025em 0 0 rgba(255, 0, 0, 0.75),
+                 -0.025em -0.025em 0 rgba(0, 255, 0, 0.75),
+                 -0.025em -0.05em 0 rgba(0, 0, 255, 0.75);
+  }
+}
+
+// Code blocks terminal style
+pre, code {
+  background-color: sm.$shellmates-bg-darker !important;
+  color: sm.$shellmates-green !important;
+  border: 1px solid sm.$shellmates-border;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+pre {
+  padding: 1rem;
+  border-radius: 4px;
+  position: relative;
+  
+  &::before {
+    content: '$ ';
+    color: sm.$shellmates-green;
+    font-weight: bold;
+  }
+}
+
+// Terminal-style input focus
+input:focus, textarea:focus {
+  box-shadow: 0 0 0 2px sm.$shellmates-glow-green !important;
+  outline: none !important;
+}
+
+// Success animations
+@keyframes success-pulse {
+  0% {
+    box-shadow: 0 0 0 0 sm.$shellmates-glow-green;
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(0, 255, 65, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 255, 65, 0);
+  }
+}
+
+.challenge-solved {
+  animation: success-pulse 1.5s infinite;
+}
+
+// Scanline effect for extra hacker aesthetic (subtle)
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 255, 65, 0.02) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+// Matrix-style text selection
+::selection {
+  background-color: sm.$shellmates-green;
+  color: #000;
+}
+
+::-moz-selection {
+  background-color: sm.$shellmates-green;
+  color: #000;
+}
+
+// Enhanced link styling
+a {
+  position: relative;
+  transition: all 0.3s ease;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: sm.$shellmates-green;
+    transition: width 0.3s ease;
+  }
+  
+  &:hover::after {
+    width: 100%;
+  }
+}
+
+// Leaderboard enhancements
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: rgba(0, 255, 65, 0.03);
+}
+
+// Top 3 positions on scoreboard
+tbody tr:nth-child(1) {
+  background: linear-gradient(90deg, rgba(255, 215, 0, 0.1) 0%, transparent 100%);
+  
+  td:first-child::before {
+    content: '🥇 ';
+  }
+}
+
+tbody tr:nth-child(2) {
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.1) 0%, transparent 100%);
+  
+  td:first-child::before {
+    content: '🥈 ';
+  }
+}
+
+tbody tr:nth-child(3) {
+  background: linear-gradient(90deg, rgba(205, 127, 50, 0.1) 0%, transparent 100%);
+  
+  td:first-child::before {
+    content: '🥉 ';
+  }
+}
+
+// Loading spinner customization
+.spinner-border {
+  border-color: sm.$shellmates-green;
+  border-right-color: transparent;
+}
+
+// Toast/notification styling
+.toast {
+  background-color: sm.$shellmates-bg-card;
+  border: 1px solid sm.$shellmates-border;
+  
+  .toast-header {
+    background-color: sm.$shellmates-bg-navbar;
+    border-bottom: 1px solid sm.$shellmates-green;
+    color: sm.$shellmates-text-light;
+  }
+  
+  .toast-body {
+    color: sm.$shellmates-text-light;
+  }
+}
+
+// Dropdown menus
+.dropdown-menu {
+  background-color: sm.$shellmates-bg-card;
+  border: 1px solid sm.$shellmates-border;
+  box-shadow: 0 4px 12px sm.$shellmates-shadow;
+  
+  .dropdown-item {
+    color: sm.$shellmates-text-light;
+    transition: all 0.2s ease;
+    
+    &:hover, &:focus {
+      background-color: sm.$shellmates-bg-navbar;
+      color: sm.$shellmates-green;
+    }
+    
+    &.active {
+      background-color: sm.$shellmates-green;
+      color: #000;
+    }
+  }
+  
+  .dropdown-divider {
+    border-color: sm.$shellmates-border;
+  }
+}
+
+// Form controls enhancement
+.form-control, .form-select {
+  &::placeholder {
+    color: sm.$shellmates-text-muted;
+  }
+}
+
+// Pagination
+.pagination {
+  .page-link {
+    background-color: sm.$shellmates-bg-card;
+    border-color: sm.$shellmates-border;
+    color: sm.$shellmates-text-light;
+    
+    &:hover {
+      background-color: sm.$shellmates-bg-navbar;
+      border-color: sm.$shellmates-green;
+      color: sm.$shellmates-green;
+    }
+  }
+  
+  .page-item.active .page-link {
+    background-color: sm.$shellmates-green;
+    border-color: sm.$shellmates-green;
+    color: #000;
+  }
+  
+  .page-item.disabled .page-link {
+    background-color: sm.$shellmates-bg-darker;
+    border-color: sm.$shellmates-border-light;
+    color: sm.$shellmates-text-muted;
+  }
+}

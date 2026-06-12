@@ -1,0 +1,59 @@
+@use "../shellmates-variables" as sm;
+
+/* Challenge styles
+-------------------------------------------------- */
+
+.challenge-desc {
+  overflow-wrap: anywhere;
+
+  img {
+    max-width: 100%;
+  }
+}
+
+[data-bs-theme="light"] .challenge-button {
+  border: 1px solid sm.$shellmates-border;
+  box-shadow: 0 0 15px sm.$shellmates-shadow;
+  background-color: sm.$shellmates-bg-card;
+  color: sm.$shellmates-text-light;
+
+  &:hover {
+    border-color: sm.$shellmates-green;
+    box-shadow: 0 0 15px sm.$shellmates-glow-green;
+  }
+
+  &.challenge-solved {
+    background-color: sm.$shellmates-green;
+    color: #000;
+    border-color: sm.$shellmates-green;
+
+    &:hover {
+      background-color: sm.$shellmates-green-light;
+      box-shadow: 0 0 20px sm.$shellmates-glow-green;
+    }
+  }
+}
+
+[data-bs-theme="dark"] .challenge-button {
+  border: 1px solid sm.$shellmates-border;
+  background-color: sm.$shellmates-bg-card;
+  color: sm.$shellmates-text-light;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background-color: sm.$shellmates-bg-navbar;
+    border-color: sm.$shellmates-green;
+    box-shadow: 0 0 15px sm.$shellmates-glow-green;
+  }
+
+  &.challenge-solved {
+    background-color: sm.$shellmates-green;
+    color: #000;
+    border-color: sm.$shellmates-green;
+
+    &:hover {
+      background-color: sm.$shellmates-green-light;
+      box-shadow: 0 0 20px sm.$shellmates-glow-green;
+    }
+  }
+}
