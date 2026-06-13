@@ -1,8 +1,7 @@
 name: CyberSiege CI
 on:
-  push:
-    branches: [master, main, dev]
-  pull_request:
+  workflow_dispatch:
+
 jobs:
   test-dz-challenges:
     runs-on: ubuntu-22.04
